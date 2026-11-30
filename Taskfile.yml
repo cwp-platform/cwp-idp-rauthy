@@ -12,7 +12,17 @@ includes:
     optional: true
 
 vars:
-  CWP_INFRA_REF: 'v0.3'
+  # Версия инфры (тег) — ЕДИНЫЙ источник: манифест cwp-ci-cd (НЕ ветка; директива владельца).
+  # Приоритет: явный env CWP_INFRA_REF (CI) → CWP_VERSIONS_MANIFEST → сиблинг ../cwp-ci-cd → сам cwp-ci-cd.
+  CWP_INFRA_REF:
+    sh: |
+      v="${CWP_INFRA_REF:-}"
+      if [ -z "$v" ]; then
+        for m in "${CWP_VERSIONS_MANIFEST:-}" "../cwp-ci-cd/manifests/versions.env" "manifests/versions.env"; do
+          [ -n "$m" ] && [ -f "$m" ] && { c="$(grep -m1 '^CWP_INFRA_VERSION=' "$m" | cut -d= -f2-)"; [ -n "$c" ] && { v="$c"; break; }; }
+        done
+      fi
+      printf '%s' "$v"
 
 tasks:
   bootstrap:
