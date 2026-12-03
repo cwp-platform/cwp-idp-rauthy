@@ -40,6 +40,12 @@ tasks:
         fi
         : "${CWP_GH_BASE:?CWP_GH_BASE не задана: окружение (CI) или локальный .env (см. env.example)}"
         INFRA_REPO="${CWP_INFRA_REPO:-${CWP_GH_BASE}/cwp-infra.git}"
+        # ЛОКАЛЬНЫЙ стенд (директива владельца, ТОЛЬКО local): .cwp-infra → сосед ../cwp-infra
+        # («как есть», HEAD). Не-local (CI/test/prod): соседа нет → прежний версионный клон ниже.
+        if [ -z "${CI:-}" ] && [ -z "${CWP_NO_LOCAL_SIBLINGS:-}" ] && [ -f "../cwp-infra/scripts/local-collab.sh" ]; then
+          . ../cwp-infra/scripts/local-collab.sh
+          cwp_link_sibling cwp-infra .cwp-infra && exit 0
+        fi
         # `.cwp-infra` — разделяемый кэш: параллельные `task` дают гонку `shallow file has changed` (fatal),
         # а `fetch --depth 1` подвижной ветки накапливает shallow-границы (1→2→3…). Лечим ПОД локом:
         # flock (сериализация) + пересоздание кэша при накоплении. Lock — в `.git` (не трекается).
