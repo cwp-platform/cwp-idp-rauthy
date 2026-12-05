@@ -42,7 +42,11 @@ jobs:
         id: version
         run: |
           git fetch --tags
+          # Снять И оба префикса (как эталон cwp-runtime): на push-теге GITHUB_REF=refs/tags/<ver>,
+          # а не refs/heads/; без второй зачистки REF остаётся `refs/tags/...` (для тегов awk
+          # глотает нечисленный префикс, но для dispatch/ветки поведение расходится с нормой).
           REF="${GITHUB_REF#refs/heads/}"
+          REF="${REF#refs/tags/}"
           MM="${REF#v}"
           MM="$(echo "$MM" | awk -F. '{printf "%d.%d", $1, $2}')"
           LAST=$(git tag --list "${MM}.*" --sort=-v:refname | head -1)

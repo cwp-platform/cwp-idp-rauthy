@@ -38,3 +38,13 @@ assets/static_html/
 .cwp-infra
 .cwp-security
 .cwp-docs
+
+# ── Security-скан (063, task cwp:security) — артефакты хаба cwp-security ──
+# out/ уже покрыт выше; baseline FORK-скоупа (security-baseline.json) и image-baseline
+# НЕ игнорируются намеренно — это производные снапшоты, коммитимые в форкнутый репо (гейт
+# подхватывает их автоматически). Игнорируем только рабочие артефакты прогона и кэш сканеров.
+.cwp-baseline-wt/
+normalized-findings.json
+security-sla-ledger.json
+reports/
+.tools/

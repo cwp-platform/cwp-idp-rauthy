@@ -7,9 +7,16 @@ includes:
   cwp:
     taskfile: .cwp-infra/task/cwp.yml
     optional: true
-  security:
-    taskfile: .cwp-security/Taskfile.yml
-    optional: true
+    # security-гейт НЕ ПРИМЕНИМ к этому репо: cwp-idp-rauthy — форк СТОРОННЕЙ системы
+    # (апстрим sebadob/rauthy). Наш хаб cwp-security к ней не применяется (директива владельца):
+    # уязвимости/секреты апстрима — зона апстрима, отслеживаются при синхронизации. Отдельный
+    # include `security:` (хаб) НЕ подключается. См. AGENTS.md §1a.
+    excludes:
+      - security
+      - security:image
+      - security:image:baseline
+      - security:dast
+      - security:fetch-hub
 
 vars:
   # Версия инфры (тег) — ЕДИНЫЙ источник: манифест cwp-ci-cd (НЕ ветка; директива владельца).

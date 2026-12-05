@@ -3,6 +3,11 @@ name = "rauthy-wasm-modules"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+# Лицензия — как у прочих workspace-крейтов (data/service/api): без объявления cargo-deny
+# флагует крейт как `unlicensed` (апстримная неполнота; крейт не публикуется, но декларация
+# нужна для консистентности политики лицензий).
+license.workspace = true
+publish = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]
