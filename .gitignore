@@ -46,5 +46,7 @@ assets/static_html/
 .cwp-baseline-wt/
 normalized-findings.json
 security-sla-ledger.json
+security-baseline-dast.json
+security-baseline-image.json
 reports/
 .tools/
